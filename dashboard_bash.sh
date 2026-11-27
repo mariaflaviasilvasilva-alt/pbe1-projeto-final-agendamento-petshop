@@ -1,4 +1,22 @@
-S
+# CORES DO DASHBOARD
+AZUL='\033[1;34m'
+VERDE='\033[1;32m'
+VERMELHO='\033[1;31m'
+RESET='\033[0m'
+
+barra() {
+    local cor="$1"
+    local quantidade="$2"
+
+    printf "%b" "$cor"
+
+    for ((i=0; i<quantidade; i++)); do
+        printf "█"
+    done
+
+    printf "%b" "$RESET"
+}  
+
 # Dashboard Analítico no Terminal - Gráfico de Barras em Bash Puro
 
 CSV="dataset_analitico.csv"
@@ -14,16 +32,24 @@ AGENDADO=$(tail -n +2 "$CSV" | grep -c '"AGENDADO"')
 CONCLUIDO=$(tail -n +2 "$CSV" | grep -c '"CONCLUIDO"')
 CANCELADO=$(tail -n +2 "$CSV" | grep -c '"CANCELADO"')
 
-# [FLUXO] Função que desenha barras proporcionais no terminal
+# [FLUXO] Função que desenha barras coloridas
 desenhar_barra() {
-  local label="$1"
-  local qtd="$2"
-  local barra=""
-  for ((i=0; i<qtd; i++)); do
-    barra="${barra}█"
-  done
-  printf "%-12s | %-25s (%d)\n" "$label" "$barra" "$qtd"
-}
+    local label="$1"
+    local qtd="$2"
+    local cor=""
+
+    case "$label" in
+        "AGENDADO") cor="$AZUL" ;;
+        "CONCLUIDO") cor="$VERDE" ;;
+        "CANCELADO") cor="$VERMELHO" ;;
+    esac
+
+    printf "%-12s | " "$label"
+
+    barra "$cor" "$qtd"
+
+    printf " (%s)\n" "$qtd"
+} 
 
 echo "================================================="
 echo " DASHBOARD PET SHOP - STATUS DOS AGENDAMENTOS"
