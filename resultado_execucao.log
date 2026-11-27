@@ -1,5 +1,5 @@
 ==============================================
- TESTES DA API - PET SHOP - 12/11/2026 11:14:45
+ TESTES DA API - PET SHOP - 27/11/2026 12:45:35
 ==============================================
 
 ##### 1. CADASTRAR CLIENTE #####
@@ -8,13 +8,13 @@
 >>> Corpo: {"nome":"Maria Souza","telefone":"11999990000","email":"maria@email.com"}
 Status recebido: 201
 {
-  "id": 13,
+  "id": 6,
   "nome": "Maria Souza",
   "telefone": "11999990000",
   "email": "maria@email.com"
 }
 Resultado: OK (esperado 201)
-ID do cliente criado: 13
+ID do cliente criado: 6
 
 ##### 2. LISTAR E BUSCAR CLIENTES #####
 
@@ -22,19 +22,37 @@ ID do cliente criado: 13
 Status recebido: 200
 [
   {
-    "id": 9,
-    "nome": "Maria Silva",
-    "telefone": "11912345678",
+    "id": 1,
+    "nome": "Maria Eduarda Silva",
+    "telefone": "11988887777",
+    "email": "maria.silva@email.com"
+  },
+  {
+    "id": 2,
+    "nome": "Maely Peixoto",
+    "telefone": "11977776666",
+    "email": null
+  },
+  {
+    "id": 3,
+    "nome": "Maria Souza",
+    "telefone": "11999990000",
     "email": "maria@email.com"
   },
   {
-    "id": 10,
-    "nome": "Maely Santos",
-    "telefone": "11999999999",
-    "email": "maely@email.com"
+    "id": 4,
+    "nome": "Maria Souza",
+    "telefone": "11999990000",
+    "email": "maria@email.com"
   },
   {
-    "id": 13,
+    "id": 5,
+    "nome": "Carlos Lima",
+    "telefone": "11988881111",
+    "email": null
+  },
+  {
+    "id": 6,
     "nome": "Maria Souza",
     "telefone": "11999990000",
     "email": "maria@email.com"
@@ -42,10 +60,10 @@ Status recebido: 200
 ]
 Resultado: OK (esperado 200)
 
->>> GET /clientes/13
+>>> GET /clientes/6
 Status recebido: 200
 {
-  "id": 13,
+  "id": 6,
   "nome": "Maria Souza",
   "telefone": "11999990000",
   "email": "maria@email.com"
@@ -56,13 +74,25 @@ Resultado: OK (esperado 200)
 Status recebido: 200
 [
   {
-    "id": 9,
-    "nome": "Maria Silva",
-    "telefone": "11912345678",
+    "id": 1,
+    "nome": "Maria Eduarda Silva",
+    "telefone": "11988887777",
+    "email": "maria.silva@email.com"
+  },
+  {
+    "id": 3,
+    "nome": "Maria Souza",
+    "telefone": "11999990000",
     "email": "maria@email.com"
   },
   {
-    "id": 13,
+    "id": 4,
+    "nome": "Maria Souza",
+    "telefone": "11999990000",
+    "email": "maria@email.com"
+  },
+  {
+    "id": 6,
     "nome": "Maria Souza",
     "telefone": "11999990000",
     "email": "maria@email.com"
@@ -72,22 +102,22 @@ Resultado: OK (esperado 200)
 
 ##### 3. ATUALIZAR CLIENTE (PUT E PATCH) #####
 
->>> PUT /clientes/13
+>>> PUT /clientes/6
 >>> Corpo: {"nome":"Maria Souza Lima","telefone":"11988887777","email":"maria.lima@email.com"}
 Status recebido: 200
 {
-  "id": 13,
+  "id": 6,
   "nome": "Maria Souza Lima",
   "telefone": "11988887777",
   "email": "maria.lima@email.com"
 }
 Resultado: OK (esperado 200)
 
->>> PATCH /clientes/13
+>>> PATCH /clientes/6
 >>> Corpo: {"telefone":"11977776666"}
 Status recebido: 200
 {
-  "id": 13,
+  "id": 6,
   "nome": "Maria Souza Lima",
   "telefone": "11977776666",
   "email": "maria.lima@email.com"
@@ -97,11 +127,11 @@ Resultado: OK (esperado 200)
 ##### 4. CRIAR AGENDAMENTO #####
 
 >>> POST /agendamentos
->>> Corpo: {"clienteId":13,"nomePet":"Thor","especie":"Cachorro","servico":"banho","data":"2026-12-10","horario":"14:00"}
+>>> Corpo: {"clienteId":6,"nomePet":"Thor","especie":"Cachorro","servico":"banho","data":"2026-12-10","horario":"14:00"}
 Status recebido: 201
 {
-  "id": 11,
-  "clienteId": 13,
+  "id": 7,
+  "clienteId": 6,
   "nomePet": "Thor",
   "especie": "Cachorro",
   "servico": "banho",
@@ -110,24 +140,64 @@ Status recebido: 201
   "status": "AGENDADO"
 }
 Resultado: OK (esperado 201)
-ID do agendamento criado: 11
+ID do agendamento criado: 7
 
 >>> GET /agendamentos
 Status recebido: 200
 [
   {
-    "id": 8,
-    "clienteId": 5,
-    "nomePet": "Spike",
+    "id": 1,
+    "clienteId": 1,
+    "nomePet": "Thor",
     "especie": "Cachorro",
-    "servico": "banho",
+    "servico": "tosa",
     "data": "2026-11-20",
-    "horario": "10:00",
+    "horario": "11:30",
     "status": "CONCLUIDO"
   },
   {
-    "id": 11,
-    "clienteId": 13,
+    "id": 2,
+    "clienteId": 2,
+    "nomePet": "Mingau",
+    "especie": "Gato",
+    "servico": "vacinação",
+    "data": "2026-11-21",
+    "horario": "14:30",
+    "status": "AGENDADO"
+  },
+  {
+    "id": 4,
+    "clienteId": 1,
+    "nomePet": "Thor",
+    "especie": "Cachorro",
+    "servico": "Banho e Tosa",
+    "data": "2026-12-10",
+    "horario": "14:00",
+    "status": "CONCLUIDO"
+  },
+  {
+    "id": 5,
+    "clienteId": 1,
+    "nomePet": "Mel",
+    "especie": "Gato",
+    "servico": "Consulta",
+    "data": "2026-12-12",
+    "horario": "10:30",
+    "status": "AGENDADO"
+  },
+  {
+    "id": 6,
+    "clienteId": 2,
+    "nomePet": "Bob",
+    "especie": "Cachorro",
+    "servico": "Vacina",
+    "data": "2026-12-15",
+    "horario": "16:00",
+    "status": "CANCELADO"
+  },
+  {
+    "id": 7,
+    "clienteId": 6,
     "nomePet": "Thor",
     "especie": "Cachorro",
     "servico": "banho",
@@ -138,11 +208,11 @@ Status recebido: 200
 ]
 Resultado: OK (esperado 200)
 
->>> GET /agendamentos/11
+>>> GET /agendamentos/7
 Status recebido: 200
 {
-  "id": 11,
-  "clienteId": 13,
+  "id": 7,
+  "clienteId": 6,
   "nomePet": "Thor",
   "especie": "Cachorro",
   "servico": "banho",
@@ -154,12 +224,12 @@ Resultado: OK (esperado 200)
 
 ##### 5. ATUALIZAR AGENDAMENTO (PUT E PATCH) #####
 
->>> PUT /agendamentos/11
->>> Corpo: {"clienteId":13,"nomePet":"Thor","especie":"Cachorro","servico":"tosa","data":"2026-12-11","horario":"15:00","status":"AGENDADO"}
+>>> PUT /agendamentos/7
+>>> Corpo: {"clienteId":6,"nomePet":"Thor","especie":"Cachorro","servico":"tosa","data":"2026-12-11","horario":"15:00","status":"AGENDADO"}
 Status recebido: 200
 {
-  "id": 11,
-  "clienteId": 13,
+  "id": 7,
+  "clienteId": 6,
   "nomePet": "Thor",
   "especie": "Cachorro",
   "servico": "tosa",
@@ -169,12 +239,12 @@ Status recebido: 200
 }
 Resultado: OK (esperado 200)
 
->>> PATCH /agendamentos/11
+>>> PATCH /agendamentos/7
 >>> Corpo: {"status":"CONCLUIDO"}
 Status recebido: 200
 {
-  "id": 11,
-  "clienteId": 13,
+  "id": 7,
+  "clienteId": 6,
   "nomePet": "Thor",
   "especie": "Cachorro",
   "servico": "tosa",
@@ -190,18 +260,28 @@ Resultado: OK (esperado 200)
 Status recebido: 200
 [
   {
-    "id": 8,
-    "clienteId": 5,
-    "nomePet": "Spike",
+    "id": 1,
+    "clienteId": 1,
+    "nomePet": "Thor",
     "especie": "Cachorro",
-    "servico": "banho",
+    "servico": "tosa",
     "data": "2026-11-20",
-    "horario": "10:00",
+    "horario": "11:30",
     "status": "CONCLUIDO"
   },
   {
-    "id": 11,
-    "clienteId": 13,
+    "id": 4,
+    "clienteId": 1,
+    "nomePet": "Thor",
+    "especie": "Cachorro",
+    "servico": "Banho e Tosa",
+    "data": "2026-12-10",
+    "horario": "14:00",
+    "status": "CONCLUIDO"
+  },
+  {
+    "id": 7,
+    "clienteId": 6,
     "nomePet": "Thor",
     "especie": "Cachorro",
     "servico": "tosa",
@@ -216,8 +296,28 @@ Resultado: OK (esperado 200)
 Status recebido: 200
 [
   {
-    "id": 11,
-    "clienteId": 13,
+    "id": 1,
+    "clienteId": 1,
+    "nomePet": "Thor",
+    "especie": "Cachorro",
+    "servico": "tosa",
+    "data": "2026-11-20",
+    "horario": "11:30",
+    "status": "CONCLUIDO"
+  },
+  {
+    "id": 4,
+    "clienteId": 1,
+    "nomePet": "Thor",
+    "especie": "Cachorro",
+    "servico": "Banho e Tosa",
+    "data": "2026-12-10",
+    "horario": "14:00",
+    "status": "CONCLUIDO"
+  },
+  {
+    "id": 7,
+    "clienteId": 6,
     "nomePet": "Thor",
     "especie": "Cachorro",
     "servico": "tosa",
@@ -230,7 +330,18 @@ Resultado: OK (esperado 200)
 
 >>> GET /agendamentos?status=CANCELADO
 Status recebido: 200
-[]
+[
+  {
+    "id": 6,
+    "clienteId": 2,
+    "nomePet": "Bob",
+    "especie": "Cachorro",
+    "servico": "Vacina",
+    "data": "2026-12-15",
+    "horario": "16:00",
+    "status": "CANCELADO"
+  }
+]
 Resultado: OK (esperado 200)
 
 ##### 7. TESTAR ERROS (400 E 404) #####
@@ -244,7 +355,7 @@ Status recebido: 400
 Resultado: OK (esperado 400)
 
 >>> POST /agendamentos
->>> Corpo: {"clienteId":13,"nomePet":"Rex"}
+>>> Corpo: {"clienteId":6,"nomePet":"Rex"}
 Status recebido: 400
 {
   "erro": "Campo(s) obrigatório(s) ausente(s): especie, servico, data, horario"
@@ -298,13 +409,13 @@ Resultado: OK (esperado 404)
 
 ##### 8. REMOVER OS REGISTROS CRIADOS #####
 
->>> DELETE /agendamentos/11
+>>> DELETE /agendamentos/7
 Status recebido: 200
 {
   "mensagem": "Agendamento removido com sucesso",
   "agendamento": {
-    "id": 11,
-    "clienteId": 13,
+    "id": 7,
+    "clienteId": 6,
     "nomePet": "Thor",
     "especie": "Cachorro",
     "servico": "tosa",
@@ -315,12 +426,12 @@ Status recebido: 200
 }
 Resultado: OK (esperado 200)
 
->>> DELETE /clientes/13
+>>> DELETE /clientes/6
 Status recebido: 200
 {
   "mensagem": "Cliente removido com sucesso",
   "cliente": {
-    "id": 13,
+    "id": 6,
     "nome": "Maria Souza Lima",
     "telefone": "11977776666",
     "email": "maria.lima@email.com"
@@ -328,7 +439,7 @@ Status recebido: 200
 }
 Resultado: OK (esperado 200)
 
->>> GET /clientes/13
+>>> GET /clientes/6
 Status recebido: 404
 {
   "erro": "Cliente não encontrado"
