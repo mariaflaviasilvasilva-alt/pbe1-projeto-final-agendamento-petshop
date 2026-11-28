@@ -306,6 +306,41 @@ app.delete('/agendamentos/:id', (req, res) => {
   res.status(200).json({ mensagem: 'Agendamento removido com sucesso', agendamento: removido });
 });
 
+// =========================================================
+// DASHBOARD ANALÍTICO (BÔNUS DATA SCIENCE - /api/v1/dashboard)
+// =========================================================
+app.get('/api/v1/dashboard', (req, res) => {
+  // [FLUXO] Recebe requisição de métricas consolidadas da base em memória
+  if (!Array.isArray(clientes) || !Array.isArray(agendamentos)) {
+    // [ERRO] Falha interna caso os arrays de dados não estejam inicializados
+    return res.status(500).json({ erro: 'Estruturas de dados indisponíveis.' });
+  }
+
+  // [TRANSF] Agrega totais gerais, contagem por status e distribuição por espécie
+  const porStatus = {
+    AGENDADO: agendamentos.filter((a) => a.status === 'AGENDADO').length,
+    CONCLUIDO: agendamentos.filter((a) => a.status === 'CONCLUIDO').length,
+    CANCELADO: agendamentos.filter((a) => a.status === 'CANCELADO').length
+  };
+
+  const porEspecie = agendamentos.reduce((acc, item) => {
+    const chave = (item.especie || 'NAO_INFORMADO').toUpperCase();
+    acc[chave] = (acc[chave] || 0) + 1;
+    return acc;
+  }, {});
+
+  // [FLUXO] Retorna payload analítico estruturado em JSON
+  return res.status(200).json({
+    geradoEm: new Date().toISOString(),
+    resumo: {
+      totalClientes: clientes.length,
+      totalAgendamentos: agendamentos.length
+    },
+    agendamentosPorStatus: porStatus,
+    agendamentosPorEspecie: porEspecie
+  });
+});
+
 // [FLUXO] Inicializa o servidor HTTP na porta definida
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
