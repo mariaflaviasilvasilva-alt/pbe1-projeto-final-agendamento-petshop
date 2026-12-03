@@ -1,3 +1,6 @@
+#!/bin/bash
+./exportar_dataset.sh > /dev/null
+
 # CORES DO DASHBOARD
 AZUL='\033[1;34m'
 VERDE='\033[1;32m'

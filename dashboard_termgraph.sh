@@ -1,4 +1,6 @@
 #!/bin/bash
+./exportar_dataset.sh > /dev/null
+
 # Dashboard Analítico Profissional com termgraph (Python) - Multicolorido
 
 CSV="dataset_analitico.csv"
